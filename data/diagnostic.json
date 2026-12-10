@@ -1,0 +1,8 @@
+{
+ "v": "twelve-faces-diagnostic/1",
+ "note": "Measured AFTER the sealed run, on the run's own books. Not a claim, not sealed, and not used to change anything: Q2 stays red as recorded. It is here so the red number can be read.",
+ "trainSideMeanCosineToOriginal": 0.8972,
+ "heldOutMeanCosineToOriginal": 0.8418,
+ "trainingVectorsPerCodeword": 5.86,
+ "reading": "The 12 bytes keep a direction of cosine 0.90 with the vector they were made from on the training side and 0.84 on the held-out side, with about six training vectors for each of the 256 codewords of a face. The likely cause of the low recall is too few training vectors for the books; that is a guess, and it has not been tested."
+}

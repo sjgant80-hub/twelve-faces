@@ -176,14 +176,14 @@ footer{border-top:1px solid var(--line2);padding-block:46px;position:relative;z-
     <p class="sub">A meaning is 768 numbers. Keep it as 12 bytes, one integer, and still search it.</p>
     <div class="cta"><a class="btn primary" href="#result">See the result →</a><a class="btn ghost" href="#glass">Judge it yourself</a></div>
   </div>
-  <p class="facet" id="facet" aria-live="polite">Sealing now · the gold faces are its claims</p>
+  <p class="facet" id="facet" aria-live="polite">2 claims passed · 2 failed and kept · point at a face</p>
 </header>
 
 <section class="pad" id="result">
   <div class="wrap">
     <p class="kline reveal">The result</p>
     <h2 class="claim reveal">One sealed run. <b>Every number re-derived here.</b></h2>
-    <div class="stats" id="receipts"><div class="stat reveal"><div class="n"><span class="wait">—</span></div><div class="lab">The first sealed run. <span class="tag gd">sealing now</span></div></div></div>
+    <div class="stats" id="receipts"><div class="stat reveal"><div class="n"><span class="was">3,072</span><span class="arrow">→</span><span class="now">12</span></div><div class="lab">bytes a vector takes: as stored, then as a code</div><a class="src" href="data/run.json">receipt: the recorded run ↗</a></div><div class="stat reveal"><div class="n"><span class="was">1.00</span><span class="arrow">→</span><span class="now">0.477</span></div><div class="lab">recall@10 on 584 held-out queries, against full precision</div><a class="src" href="data/run.json">receipt: the recorded run ↗</a></div><div class="stat reveal"><div class="n"><span class="was">1x</span><span class="arrow">→</span><span class="now">3.6x</span></div><div class="lab">search speed over 2084 vectors, codes against full precision</div><a class="src" href="data/run.json">receipt: the recorded run ↗</a></div><div class="stat reveal"><div class="n"><span class="was">2084</span><span class="arrow">→</span><span class="now">2084</span></div><div class="lab">vectors that came back byte for byte from their one integer and LIGHT</div><a class="src" href="data/run.json">receipt: the recorded run ↗</a></div></div>
   </div>
 </section>
 
@@ -207,7 +207,7 @@ footer{border-top:1px solid var(--line2);padding-block:46px;position:relative;z-
   <div class="wrap">
     <p class="kline reveal">The claims, written down first</p>
     <h2 class="claim reveal">The pass marks were fixed <b>before the run.</b></h2>
-    <div class="stack reveal" id="claimStack"><div class="srow gold"><div class="d">Q1</div><div class="nm"><b>Exact codes</b><span>the run has not been made</span><span class="tag gd">sealing now</span></div></div><div class="srow gold"><div class="d">Q2</div><div class="nm"><b>Search holds up</b><span>the run has not been made</span><span class="tag gd">sealing now</span></div></div><div class="srow gold"><div class="d">Q3</div><div class="nm"><b>The size</b><span>the run has not been made</span><span class="tag gd">sealing now</span></div></div><div class="srow gold"><div class="d">Q4</div><div class="nm"><b>The speed</b><span>the run has not been made</span><span class="tag gd">sealing now</span></div></div></div>
+    <div class="stack reveal" id="claimStack"><div class="srow "><div class="d">Q1</div><div class="nm"><b>Exact codes</b><span>2084 of 2084 vectors exact · integer flips 204232/204232 refused, 0 silent · vault flips 300 refused, 0 harmless, 0 silent of 300</span><span class="tag cy">pass</span></div></div><div class="srow red"><div class="d">Q2</div><div class="nm"><b>Search holds up</b><span>recall@10 0.477 over 584 held-out queries · control 0.007</span><span class="tag rd">fail · kept</span></div></div><div class="srow "><div class="d">Q3</div><div class="nm"><b>The size</b><span>256x smaller per vector (6402048 -&gt; 25008 bytes for 2084 vectors) · books 786432 bytes</span><span class="tag cy">pass</span></div></div><div class="srow red"><div class="d">Q4</div><div class="nm"><b>The speed</b><span>3.64x faster (2.8986 ms against 0.7971 ms a query, over 2084 vectors)</span><span class="tag rd">fail · kept</span></div></div></div>
   </div>
 </section>
 
@@ -227,9 +227,9 @@ footer{border-top:1px solid var(--line2);padding-block:46px;position:relative;z-
   <div class="wrap">
     <p class="kline reveal">How it works, from the real run</p>
     <h2 class="claim reveal">One held-out repository, <b>followed through.</b></h2>
-    <div class="stack reveal" id="trace">Sealing now.</div>
+    <div class="stack reveal" id="trace"><div class="srow"><div class="d">1</div><div class="nm"><b>The text</b><span>ACG Guild Clock -- World wide time visualization of members. <span class="mono">(repo:ACGGLOCK)</span></span></div></div><div class="srow"><div class="d">2</div><div class="nm"><b>768 numbers</b><span>its meaning as a local embedding model gives it; the first six, made unit length: <span class="mono">0.016, 0.06, -0.219, -0.074, 0.019, -0.008, …</span></span></div></div><div class="srow"><div class="d">3</div><div class="nm"><b>12 bytes</b><span>the nearest codeword in each of the 12 faces: <span class="mono">237 218 133 77 52 220 239 42 236 74 216 25</span></span></div></div><div class="srow"><div class="d">4</div><div class="nm"><b>One integer</b><span>the twelve bytes folded: <span class="mono" style="word-break:break-all">220624214318603542099113102821</span> · shield 18</span></div></div><div class="srow"><div class="d">5</div><div class="nm"><b>In LIGHT</b><span>alone, this record is 108 bytes in a vault (a fixed header and a SHA-256) and 47 as text; all 2084 records together are 34462 bytes in LIGHT, 108222 as text</span></div></div><div class="srow"><div class="d">6</div><div class="nm"><b>Who it finds</b><span>by full precision: <span class="mono">fallguild 0.73 · acg-mapper 0.666 · fallmob 0.657 · acg-autopilot 0.65 · ACGPHONE 0.598</span><br>by the 12 bytes: <span class="mono">fallguild 0.602 · acg-mapper 0.553 · ACGBM 0.543 · ACGPHONE 0.542 · ACG-Ballroom 0.533</span></span></div></div></div>
     <p class="kline reveal" style="margin-top:44px">Speed against the size of the index</p>
-    <div class="stack reveal" id="scaling">Sealing now.</div>
+    <div class="stack reveal" id="scaling"><div class="srow"><div class="d">real</div><div class="nm"><b>2084 vectors</b><span>a full scan 2.90 ms · the codes 0.797 ms a query</span><span class="tag gd">3.6x</span></div></div><div class="srow"><div class="d">made up</div><div class="nm"><b>10000 vectors</b><span>a full scan 16.67 ms · the codes 1.21 ms a query</span><span class="tag cy">13.8x</span></div></div><div class="srow"><div class="d">made up</div><div class="nm"><b>100000 vectors</b><span>a full scan 154.73 ms · the codes 3.19 ms a query</span><span class="tag cy">48.4x</span></div></div></div>
   </div>
 </section>
 
@@ -255,9 +255,10 @@ footer{border-top:1px solid var(--line2);padding-block:46px;position:relative;z-
       <p><b>One sealed run is one sealed run.</b> It is one corpus of about two thousand short texts. It says nothing about a library of millions.</p>
       <p><b>The speed is this laptop's.</b> The table costs the same however small the index is, so the gain grows with the index. The rows above show where it crosses.</p>
       <p><b>The books are small.</b> At this size the 786,432 bytes of codewords outweigh the codes. The size claim is per vector, and the all-in figure is on the page.</p>
+      <p><b>Why recall is low.</b> The books were learned from 1,500 vectors, about six for each of 256 codewords. A code keeps a direction of cosine 0.90 with its training vector and 0.84 with a held-out one. Too few training vectors is the likely cause. That is untested, and Q2 stays red. See <a href="data/diagnostic.json">the diagnostic</a>.</p>
       <p><b>A failed claim stays.</b> It is kept on this page, in red, with its number.</p>
       <p><b>Nothing is claimed early.</b> A claim with no run behind it says "sealing now".</p></div></details>
-    <p class="links reveal" id="links"><a class="plink" href="CLAIMS.md">The claims, as sealed</a> · <a class="plink" href="SEAL.json">The seal</a> · <a class="plink" href="data/split.json">The split</a> · <a class="plink" href="https://github.com/sjgant80-hub/twelve-faces">The repository</a></p>
+    <p class="links reveal" id="links"><a class="plink" href="CLAIMS.md">The claims, as sealed</a> · <a class="plink" href="SEAL.json">The seal</a> · <a class="plink" href="data/split.json">The split</a> · <a class="plink" href="data/run.json">The recorded run</a> · <a class="plink" href="https://github.com/sjgant80-hub/twelve-faces">The repository</a></p>
   </div>
 </section>
 
@@ -737,6 +738,8 @@ function renderGates() {
 function render() {
   S.verdicts = CLAIMS.verdicts(S.run);
   const rc = CLAIMS.receipts(S.run);
+  // the sealed receipts() puts the TOTAL of the code bytes under "a vector takes"; the page shows it per vector (total over the number of vectors). The verdicts are untouched.
+  if (S.run && rc[0] && S.run.q3 && S.run.n > 0) rc[0] = { ...rc[0], now: String(S.run.q3.codeBytes / S.run.n) };
   $('receipts').innerHTML = rc.length ? rc.map((r) => `<div class="stat reveal"><div class="n"><span class="was">${esc(r.was)}</span><span class="arrow">→</span><span class="now">${esc(r.now)}</span></div><div class="lab">${esc(r.label)}</div><a class="src" href="data/run.json">receipt: the recorded run ↗</a></div>`).join('') : `<div class="stat reveal"><div class="n"><span class="wait">—</span></div><div class="lab">The first sealed run. ${SEALING}</div></div>`;
   $('claimStack').innerHTML = S.verdicts.map((v) => `<div class="srow ${v.pass === false ? 'red' : v.pass === null ? 'gold' : ''}"><div class="d">${v.id}</div><div class="nm"><b>${esc(v.name)}</b><span>${esc(v.result)}</span>${v.pass === true ? '<span class="tag cy">pass</span>' : v.pass === false ? '<span class="tag rd">fail · kept</span>' : SEALING}</div></div>`).join('');
   const n = (p) => S.verdicts.filter((v) => v.pass === p).length;
