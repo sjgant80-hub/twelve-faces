@@ -1,0 +1,61 @@
+{
+ "witness": "v0.6",
+ "total": 301,
+ "killed": 301,
+ "clean": true,
+ "files": {
+  "src/pq.mjs": {
+   "total": 76,
+   "killed": 76,
+   "ignored": 0,
+   "clean": true
+  },
+  "src/search.mjs": {
+   "total": 43,
+   "killed": 43,
+   "ignored": 0,
+   "clean": true
+  },
+  "src/fold12.mjs": {
+   "total": 32,
+   "killed": 32,
+   "ignored": 0,
+   "clean": true
+  },
+  "src/carry.mjs": {
+   "total": 36,
+   "killed": 36,
+   "ignored": 0,
+   "clean": true
+  },
+  "src/split.mjs": {
+   "total": 17,
+   "killed": 17,
+   "ignored": 0,
+   "clean": true
+  },
+  "src/corpus.mjs": {
+   "total": 33,
+   "killed": 33,
+   "ignored": 0,
+   "clean": true
+  },
+  "src/claims.mjs": {
+   "total": 61,
+   "killed": 61,
+   "ignored": 0,
+   "clean": true
+  },
+  "genome/cell.mjs": {
+   "total": 3,
+   "killed": 3,
+   "ignored": 0,
+   "clean": true
+  }
+ },
+ "nothingToMutate": {
+  "genome/io.mjs, judge.mjs, lane.mjs, health.mjs, tombstone.mjs": "the estate genome's hook template, byte for byte; gated in estate-genome",
+  "vendor/house/**": "the house kit and its ship gate, byte for byte; gated in house-standard",
+  "vendor/light/**": "LIGHT (pinned by SHA-256 in vendor/light/SOURCE.json, held by test/light.test.mjs) and its store shim, byte for byte; the shim is mutation-gated in house-standard, the codec in konomi-tongue"
+ }
+}

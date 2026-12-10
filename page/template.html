@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Twelve Faces</title>
+<meta name="description" content="A 768-number meaning becomes 12 bytes, folded into one integer, carried in LIGHT, and searched without decoding. Every number is a sealed receipt you can re-derive in your browser.">
+<meta name="theme-color" content="#02070c">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+/*HOUSE_CSS*/
+</style>
+</head>
+<body>
+<header class="hero" id="top">
+  <canvas id="crystal" role="img" aria-label="A crystal of 32 faces. Each lit face is one of this build's claims: cyan when it passed, red when it failed, gold while it is still being sealed."></canvas>
+  <div class="hero-shade"></div>
+  <div class="wrap">
+    <p class="eyebrow">AI Native Solutions · Twelve Faces</p>
+    <h1>Twelve Faces, <em>proven.</em></h1>
+    <p class="sub">A meaning is 768 numbers. Keep it as 12 bytes, one integer, and still search it.</p>
+    <div class="cta"><a class="btn primary" href="#result">See the result →</a><a class="btn ghost" href="#glass">Judge it yourself</a></div>
+  </div>
+  <p class="facet" id="facet" aria-live="polite">Sealing now.</p>
+</header>
+
+<section class="pad" id="result">
+  <div class="wrap">
+    <p class="kline reveal">The result</p>
+    <h2 class="claim reveal">One sealed run. <b>Every number re-derived here.</b></h2>
+    <div class="stats" id="receipts">Sealing now.</div>
+  </div>
+</section>
+
+<section class="pad alt" id="what">
+  <div class="wrap">
+    <p class="kline reveal">What it is</p>
+    <h2 class="claim reveal">768 numbers in. <b>12 bytes out.</b></h2>
+    <p class="lede reveal">A local embedding model turns a text into 768 numbers, 3,072 bytes. This cuts them into 12 faces of 64, learns 256 codewords for each face, and keeps one byte per face.</p>
+    <div class="stack reveal">
+      <div class="srow"><div class="d">1</div><div class="nm"><b>Cut</b><span>768 numbers, made unit length, into 12 faces of 64</span><span class="tag cy">built</span></div></div>
+      <div class="srow"><div class="d">2</div><div class="nm"><b>Learn</b><span>256 codewords per face, k-means on the train side only</span><span class="tag cy">built</span></div></div>
+      <div class="srow"><div class="d">3</div><div class="nm"><b>Code</b><span>the nearest codeword in each face: 12 bytes a vector</span><span class="tag cy">built</span></div></div>
+      <div class="srow"><div class="d">4</div><div class="nm"><b>Fold</b><span>12 bytes into one integer, by the Chinese remainder over 12 primes</span><span class="tag cy">built</span></div></div>
+      <div class="srow"><div class="d">5</div><div class="nm"><b>Carry</b><span>the integers in one LIGHT vault, back byte for byte</span><span class="tag cy">built</span></div></div>
+      <div class="srow"><div class="d">6</div><div class="nm"><b>Search</b><span>the query stays full precision; each stored vector costs 12 lookups</span><span class="tag cy">built</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="pad" id="claims">
+  <div class="wrap">
+    <p class="kline reveal">The claims, written down first</p>
+    <h2 class="claim reveal">The pass marks were fixed <b>before the run.</b></h2>
+    <div class="stack reveal" id="claimStack">Sealing now.</div>
+  </div>
+</section>
+
+<section class="pad alt" id="start">
+  <div class="wrap">
+    <p class="kline reveal">Start here</p>
+    <h2 class="claim reveal">Three ways in, <b>one minute each.</b></h2>
+    <div class="acts">
+      <a class="act reveal" href="#glass"><b>Fold twelve bytes</b><span>Type twelve bytes, see the one integer they become, then flip a single bit of it and watch it refused.</span></a>
+      <a class="act reveal" href="#glass"><b>Judge the run</b><span>Your browser reads the recorded run and rules on all four claims again with the same gated code.</span></a>
+      <a class="act reveal" href="#how"><b>Follow one repository</b><span>A held-out public repository, from its description to its 12 bytes to its neighbours.</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="pad" id="how">
+  <div class="wrap">
+    <p class="kline reveal">How it works, from the real run</p>
+    <h2 class="claim reveal">One held-out repository, <b>followed through.</b></h2>
+    <div class="stack reveal" id="trace">Sealing now.</div>
+    <p class="kline reveal" style="margin-top:44px">Speed against the size of the index</p>
+    <div class="stack reveal" id="scaling">Sealing now.</div>
+  </div>
+</section>
+
+<section class="pad alt" id="blueprint">
+  <div class="wrap">
+    <p class="kline reveal">The blueprint</p>
+    <h2 class="claim reveal">Seven small kernels, <b>each mutation-gated.</b></h2>
+    <div class="stack reveal" id="blueprintStack">Sealing now.</div>
+  </div>
+</section>
+
+<section class="pad proof" id="glass">
+  <div class="wrap">
+    <h2 class="hl reveal"><span class="a">Don't trust us.</span><br><span class="b">Judge it again.</span></h2>
+    <p class="sub2 reveal">Your browser folds, unfolds and rules with the same gated code that made the run.</p>
+    <div class="glass reveal" style="text-align:left">
+      <h3>Fold twelve bytes into one integer</h3>
+      <div class="row"><input id="bytes" type="text" value="17 203 5 99 250 0 128 64 33 7 190 255" aria-label="Twelve bytes, 0 to 255, separated by spaces"><button id="fold" class="btn primary" type="button">Fold</button><button id="flip" class="btn ghost" type="button">Flip one bit</button></div>
+      <p class="out" id="foldOut" aria-live="polite">Press Fold.</p>
+    </div>
+    <div class="glass reveal" style="text-align:left"><h3>Judge the run in this tab</h3><div class="row"><button id="rejudge" class="btn primary" type="button">Judge it again</button></div><p class="out" id="rejudgeOut" aria-live="polite">Press the button.</p></div>
+    <details class="honest reveal"><summary>What this does — and doesn't — claim</summary><div class="in">
+      <p><b>One sealed run is one sealed run.</b> It is one corpus of about two thousand short texts. It says nothing about a library of millions.</p>
+      <p><b>The speed is this laptop's.</b> The table costs the same however small the index is, so the gain grows with the index. The rows above show where it crosses.</p>
+      <p><b>The books are small.</b> At this size the 786,432 bytes of codewords outweigh the codes. The size claim is per vector, and the all-in figure is on the page.</p>
+      <p><b>A failed claim stays.</b> It is kept on this page, in red, with its number.</p>
+      <p><b>Nothing is claimed early.</b> A claim with no run behind it says "sealing now".</p></div></details>
+    <p class="links reveal" id="links">Sealing now.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap frow">
+    <div><div class="brand">Twelve Faces</div><div class="fnote">Built by Kar · MIT licence (holder Simon Gant) · supplied by <a href="https://www.ai-nativesolutions.com">AI Native Solutions</a><br>Powered by the Konomi architecture, created by Thomas Frumkin. LIGHT, the codec the folds travel in, is his too.</div></div>
+    <div class="taglist"><span>›</span> AI you own. Proof you can re-run.<br><span>›</span> Verify or dissolve, shown.</div>
+  </div>
+</footer>
+<script type="module">
+/*KERNELS*/
+
+/*APP*/
+</script>
+</body>
+</html>

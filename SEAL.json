@@ -1,0 +1,16 @@
+{
+ "v": "twelve-faces-seal/1",
+ "note": "every file that can change a result, frozen before the sealed run",
+ "files": {
+  "src/carry.mjs": "8027acd071e1ef3a288a6db55a5b26951d0374368b04cf04faa3068476025e11",
+  "src/claims.mjs": "f6d779f50069ca5ac29ac5d2a21603ab746b33c10d338ffea75b229ba646bd1c",
+  "src/corpus.mjs": "68fe3b3e5d4eee12ada7c1b5bcf4a3a41c8a5e27df4cfed7866b6edd336a8494",
+  "src/fold12.mjs": "a50bc72d916ad30e717635d494c995e3adce2e09e331bf4dcac47edd0dda1e80",
+  "src/pq.mjs": "cc2914206706de3eb6d98e4e318c3344b8af94da067c24b35fb04c7b8730e62c",
+  "src/search.mjs": "62fa8b6b46b258ff5436d6ac3f019b886a7723e9fd15c381e123cc623680c66c",
+  "src/split.mjs": "c259632400ebe98274758f7c14398744874176a9cbd33d8d2bfe23d4391dd876",
+  "CLAIMS.md": "f0fbe0d771c36e6f9cb418701ee55fffe60de0d80737bed42922e2f84a71978c",
+  "data/split.json": "0c3a9b9527bfbfcb182c7e1370361ab38fd8054f542477cdf78481ec2ec99c6f",
+  "scripts/run.mjs": "a90e93a6da356d08e60e47e5abd4c0d0add16ac84e4268fca2229c1368e20c72"
+ }
+}

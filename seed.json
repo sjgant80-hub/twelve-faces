@@ -1,0 +1,167 @@
+{
+  "genome": "1",
+  "name": "twelve-faces",
+  "kind": "repo",
+  "purpose": "A 768-number meaning becomes 12 bytes, folded into one integer, carried in LIGHT, and searched without decoding. Built from the house standard: its claims are registered before the run, its page re-derives every number, and a failed claim stays on the page.",
+  "lane": {
+    "id": "twelve-faces-claims",
+    "accepts": "a recorded run: the seal it was made under, the split, and the measurements for Q1 to Q4",
+    "refuses": "anything that is not a whole recorded run"
+  },
+  "interface": {
+    "in": "{\"sealHash\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"split\":{\"hash\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"train\":1750,\"test\":750},\"n\":2500,\"q1\":{\"vectors\":2500,\"exact\":2500,\"integerFlips\":{\"tried\":500,\"refused\":500,\"silent\":0},\"vaultFlips\":{\"tried\":100,\"refused\":90,\"inert\":10,\"silent\":0}},\"q2\":{\"k\":10,\"queries\":750,\"recall\":0.93,\"control\":{\"recall\":0.004}},\"q3\":{\"rawBytes\":7680000,\"codeBytes\":30000,\"codebookBytes\":786432},\"q4\":{\"n\":2500,\"fullMs\":1.5,\"adcMs\":0.1}}",
+    "out": "verified when every claim passes on the run; unverified when any fails; refused when what is given is not a run"
+  },
+  "judge": {
+    "what": "a run is verified only when every pre-registered claim passes on it",
+    "run": "node genome/judge.mjs",
+    "cases": {
+      "good": {
+        "sealHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "split": {
+          "hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "train": 1750,
+          "test": 750
+        },
+        "n": 2500,
+        "q1": {
+          "vectors": 2500,
+          "exact": 2500,
+          "integerFlips": {
+            "tried": 500,
+            "refused": 500,
+            "silent": 0
+          },
+          "vaultFlips": {
+            "tried": 100,
+            "refused": 90,
+            "inert": 10,
+            "silent": 0
+          }
+        },
+        "q2": {
+          "k": 10,
+          "queries": 750,
+          "recall": 0.93,
+          "control": {
+            "recall": 0.004
+          }
+        },
+        "q3": {
+          "rawBytes": 7680000,
+          "codeBytes": 30000,
+          "codebookBytes": 786432
+        },
+        "q4": {
+          "n": 2500,
+          "fullMs": 1.5,
+          "adcMs": 0.1
+        }
+      },
+      "bad": {
+        "sealHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "split": {
+          "hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "train": 1750,
+          "test": 750
+        },
+        "n": 2500,
+        "q1": {
+          "vectors": 2500,
+          "exact": 2500,
+          "integerFlips": {
+            "tried": 500,
+            "refused": 500,
+            "silent": 0
+          },
+          "vaultFlips": {
+            "tried": 100,
+            "refused": 90,
+            "inert": 10,
+            "silent": 0
+          }
+        },
+        "q2": {
+          "k": 10,
+          "queries": 750,
+          "recall": 0.5,
+          "control": {
+            "recall": 0.004
+          }
+        },
+        "q3": {
+          "rawBytes": 7680000,
+          "codeBytes": 30000,
+          "codebookBytes": 786432
+        },
+        "q4": {
+          "n": 2500,
+          "fullMs": 1.5,
+          "adcMs": 0.1
+        }
+      }
+    }
+  },
+  "boundary": {
+    "run": "node genome/lane.mjs",
+    "inLane": {
+      "sealHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "split": {
+        "hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "train": 1750,
+        "test": 750
+      },
+      "n": 2500,
+      "q1": {
+        "vectors": 2500,
+        "exact": 2500,
+        "integerFlips": {
+          "tried": 500,
+          "refused": 500,
+          "silent": 0
+        },
+        "vaultFlips": {
+          "tried": 100,
+          "refused": 90,
+          "inert": 10,
+          "silent": 0
+        }
+      },
+      "q2": {
+        "k": 10,
+        "queries": 750,
+        "recall": 0.93,
+        "control": {
+          "recall": 0.004
+        }
+      },
+      "q3": {
+        "rawBytes": 7680000,
+        "codeBytes": 30000,
+        "codebookBytes": 786432
+      },
+      "q4": {
+        "n": 2500,
+        "fullMs": 1.5,
+        "adcMs": 0.1
+      }
+    },
+    "outOfLane": {
+      "topping": "cheese"
+    },
+    "escalate": "kar"
+  },
+  "health": {
+    "run": "node genome/health.mjs"
+  },
+  "tombstone": {
+    "apply": "node genome/tombstone.mjs apply",
+    "restore": "node genome/tombstone.mjs restore"
+  },
+  "provenance": {
+    "repo": "sjgant80-hub/twelve-faces",
+    "by": "Kar, for Simon Gant",
+    "born": "2026-12-10",
+    "grownFrom": "sjgant80-hub/house-standard"
+  }
+}
