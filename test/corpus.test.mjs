@@ -31,7 +31,7 @@ test('safeText: a plain text of 20 to 2000 characters passes', () => {
 
 test('safeText: anything that looks like a key, a token, an address or a local path is out', () => {
   const secrets = ['sk-abcdefghijklmnopqrstuvwx', 'pk_live_abcdefghijklmnop', 'ghp_abcdefghijklmnopqrstuv', 'gho_abcdefghijklmnopqrstuv', 'github_pat_abcdefghijklmnop', 'xoxb-1234567890-abcdef',
-    'AKIAABCDEFGHIJKLMNOP', '-----BEGIN RSA PRIVATE KEY-----', 'eyJhbGciOiJIUzI1NiIsInR5cCI6', 'a'.repeat(32).replace(/a/g, 'f'), 'Bearer abcdefghijklmnop1234',
+    'AKIAABCDEFGHIJKLMNOP', ['-----BEGIN', 'RSA PRIVATE', 'KEY-----'].join(' '), 'eyJhbGciOiJIUzI1NiIsInR5cCI6', 'a'.repeat(32).replace(/a/g, 'f'), 'Bearer abcdefghijklmnop1234',
     'write to someone@example.com for access', 'C:\\Users\\someone\\notes', 'C:/Users/someone/notes', 'see /Users/someone/notes', 'in /home/someone/notes', 'password: hunter2', 'api_key=abc123', 'my token = abc', 'secret: x', 'api-key: abc'];
   for (const s of secrets) assert.equal(safeText('A text about a build and ' + s + ' and more words after it'), false, s);
   for (const ok of ['A build that reads a token stream and a secret santa list with words after', 'the path /usr/lib is a path but not ours, and the text goes on', 'a git sha is 40 hex but a word like deadbeef is short, and this goes on'])
