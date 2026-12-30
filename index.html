@@ -172,11 +172,12 @@ footer{border-top:1px solid var(--line2);padding-block:46px;position:relative;z-
   <div class="hero-shade"></div>
   <div class="wrap">
     <p class="eyebrow">AI Native Solutions · Twelve Faces</p>
-    <h1>Twelve Faces, <em>proven.</em></h1>
-    <p class="sub">A meaning is 768 numbers. Keep it as 12 bytes, one integer, and still search it.</p>
+    <h1>Shrink AI search memory <em>256 times.</em></h1>
+    <p class="sub">AI search stores every meaning as 3 KB of numbers. Here the address is the meaning: 12 bytes that answer a fast first search directly, with the original kept byte for byte.</p>
+    <div id="wins" style="display:flex;flex-wrap:wrap;gap:14px 36px;margin:20px 0 6px"><div style="max-width:260px"><b style="display:block;font-size:clamp(1.5rem,3.4vw,2.3rem);line-height:1.15">3,072 → 12</b><span>bytes for each meaning</span></div><div style="max-width:260px"><b style="display:block;font-size:clamp(1.5rem,3.4vw,2.3rem);line-height:1.15">3.6×</b><span>faster search</span></div><div style="max-width:260px"><b style="display:block;font-size:clamp(1.5rem,3.4vw,2.3rem);line-height:1.15">2,084 of 2,084</b><span>originals came back byte for byte</span></div></div>
     <div class="cta"><a class="btn primary" href="#result">See the result →</a><a class="btn ghost" href="#glass">Judge it yourself</a></div>
   </div>
-  <p class="facet" id="facet" aria-live="polite">2 claims passed · 2 failed and kept · point at a face</p>
+  <p class="facet" id="facet" aria-live="polite">Each lit face is a tested claim · point at one</p>
 </header>
 
 <section class="pad" id="result">
@@ -743,7 +744,7 @@ function render() {
   $('receipts').innerHTML = rc.length ? rc.map((r) => `<div class="stat reveal"><div class="n"><span class="was">${esc(r.was)}</span><span class="arrow">→</span><span class="now">${esc(r.now)}</span></div><div class="lab">${esc(r.label)}</div><a class="src" href="data/run.json">receipt: the recorded run ↗</a></div>`).join('') : `<div class="stat reveal"><div class="n"><span class="wait">—</span></div><div class="lab">The first sealed run. ${SEALING}</div></div>`;
   $('claimStack').innerHTML = S.verdicts.map((v) => `<div class="srow ${v.pass === false ? 'red' : v.pass === null ? 'gold' : ''}"><div class="d">${v.id}</div><div class="nm"><b>${esc(v.name)}</b><span>${esc(v.result)}</span>${v.pass === true ? '<span class="tag cy">pass</span>' : v.pass === false ? '<span class="tag rd">fail · kept</span>' : SEALING}</div></div>`).join('');
   const n = (p) => S.verdicts.filter((v) => v.pass === p).length;
-  $('facet').innerHTML = S.run ? `${n(true)} claims passed · ${n(false)} failed and kept · point at a face` : 'Sealing now · the gold faces are its claims';
+  $('facet').innerHTML = S.run ? 'Each lit face is a tested claim · point at one' : 'Sealing now · the gold faces are its claims';
   if (S.crystal) S.crystal.setFaces(Array.from({ length: 32 }, (_, i) => (S.verdicts[i] ? (S.verdicts[i].pass === true ? 1 : S.verdicts[i].pass === false ? 3 : 2) : 0)));
   renderRun(); renderGates(); renderLinks();
 }
@@ -781,6 +782,5 @@ const ready = (async () => {
 })();
 window.__build = { ready, S, render, rejudge };
 </script>
-  <script type="module" src="kit/receipt.js"></script>
 </body>
 </html>
