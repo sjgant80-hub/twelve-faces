@@ -252,6 +252,7 @@ footer{border-top:1px solid var(--line2);padding-block:46px;position:relative;z-
       <p class="out" id="foldOut" aria-live="polite">Press Fold.</p>
     </div>
     <div class="glass reveal" style="text-align:left"><h3>Judge the run in this tab</h3><div class="row"><button id="rejudge" class="btn primary" type="button">Judge it again</button></div><p class="out" id="rejudgeOut" aria-live="polite">Press the button.</p></div>
+    <div class="row reveal" style="justify-content:center;margin-top:18px"><button id="saveResult" class="btn primary" type="button">Save the result</button></div>
     <details class="honest reveal"><summary>What this does — and doesn't — claim</summary><div class="in">
       <p><b>One sealed run is one sealed run.</b> It is one corpus of about two thousand short texts. It says nothing about a library of millions.</p>
       <p><b>The speed is this laptop's.</b> The table costs the same however small the index is, so the gain grows with the index. The rows above show where it crosses.</p>
@@ -773,6 +774,7 @@ const ready = (async () => {
   S.run = published && published.run ? await getJSON('data/run.json') : null;   // asked for only when it is on file
   S.gates = await getJSON('data/gates.json');
   render();
+  $('saveResult').addEventListener('click', saveResult);
   $('rejudge').addEventListener('click', rejudge);
   $('fold').addEventListener('click', fold);
   $('flip').addEventListener('click', flip);
@@ -781,6 +783,19 @@ const ready = (async () => {
   HOUSE.reveal(document); HOUSE.light(document);
 })();
 window.__build = { ready, S, render, rejudge };
+
+// save what is on the glass, as it stands: every answer, and what the visitor typed
+function saveResult() {
+  const lines = [document.title, location.href.split('#')[0], new Date().toISOString(), ''];
+  for (const g of document.querySelectorAll('.glass')) {
+    lines.push(g.innerText.trim());
+    for (const el of g.querySelectorAll('input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=password]),select,textarea')) if (el.value) lines.push((el.getAttribute('aria-label') || (el.labels && el.labels[0] && el.labels[0].innerText.split('\n')[0].trim()) || el.id) + ': ' + el.value);
+    lines.push('', '---', '');
+  }
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([lines.join('\n')], { type: 'text/plain' }));
+  a.download = 'twelve-faces-result.txt'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
 </script>
 </body>
 </html>
